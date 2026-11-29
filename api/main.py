@@ -4,6 +4,7 @@ from datetime import datetime, date
 from typing import List
 
 from .database import init_db
+from .task_manager import TaskManager
 
 app = FastAPI(title="Task Management API", version="1.0.0")
 
@@ -26,12 +27,9 @@ class TaskResponse(BaseModel):
     completada: bool
     fecha_creacion: datetime
 
-# Inicializar tablas de SQLite al arrancar
+# Inicializar tablas de SQLite al arrancar y crear el gestor de tareas
 init_db()
-
-# TODO: Implementar clase TaskManager con lógica de negocio
-# class TaskManager:
-#     ...
+task_manager = TaskManager()
 
 # TODO: Devolver 400 cuando los datos de entrada no sean válidos
 # (por defecto FastAPI responde 422)
