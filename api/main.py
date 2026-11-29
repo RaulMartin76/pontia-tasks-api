@@ -1,7 +1,9 @@
 from fastapi import FastAPI, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime, date
 from typing import List
+
+from .database import init_db
 
 app = FastAPI(title="Task Management API", version="1.0.0")
 
@@ -15,6 +17,8 @@ class TaskUpdate(BaseModel):
     completada: bool = Field(description="Estado de completado")
 
 class TaskResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     titulo: str
     contenido: str
@@ -22,11 +26,8 @@ class TaskResponse(BaseModel):
     completada: bool
     fecha_creacion: datetime
 
-# Persistencia en SQLite
-DATABASE_URL = "sqlite:///./tasks.db"
-
-# TODO: Configurar la conexión a la base de datos y definir el modelo de la tabla de tareas
-# (por ejemplo, con SQLAlchemy)
+# Inicializar tablas de SQLite al arrancar
+init_db()
 
 # TODO: Implementar clase TaskManager con lógica de negocio
 # class TaskManager:
